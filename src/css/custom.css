@@ -238,8 +238,6 @@
 
 .markdown table {
   margin-bottom: 1.5rem;
-  display: table;
-  width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
@@ -253,6 +251,46 @@
   padding: 0.6rem 0.85rem;
   border: 1px solid var(--ifm-color-emphasis-200);
   line-height: 1.5;
+}
+
+/* A markdown table fills the column on a computer and scrolls inside its own box on a phone, instead
+   of widening the whole page. This wiki keeps its own stylesheet rather than the preset's wiki.css,
+   so it carries the rule itself: the phone block is @supersuit/docusaurus-preset-wiki 1.26.0's,
+   verbatim (docusaurus-preset-wiki#10). */
+@media (min-width: 997px) {
+  .markdown table {
+    display: table;
+    width: 100%;
+  }
+}
+
+@media (max-width: 996px) {
+  .markdown table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    background:
+      linear-gradient(to right, var(--ifm-background-color) 30%, transparent) left center / 2.5rem 100% no-repeat local,
+      linear-gradient(to left, var(--ifm-background-color) 30%, transparent) right center / 2.5rem 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, var(--ifm-color-emphasis-400), transparent) left center / 0.9rem 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, var(--ifm-color-emphasis-400), transparent) right center / 0.9rem 100% no-repeat scroll;
+    background-color: var(--ifm-background-color);
+  }
+
+  /* The header tint must be see-through, or it paints over the edge shadow on its row. */
+  .markdown table thead {
+    background: var(--ifm-table-stripe-background);
+  }
+
+  .markdown table th,
+  .markdown table td {
+    min-width: 8.5rem;
+    overflow-wrap: break-word;
+    vertical-align: top;
+  }
 }
 
 /* ============================
