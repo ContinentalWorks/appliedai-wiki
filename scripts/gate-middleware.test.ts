@@ -171,10 +171,12 @@ test('gate on: the machine layer passes through, agents cannot OAuth', async () 
   });
 });
 
-test('gate on: unfurl bots pass so shared links keep their cards', async () => {
+test('gate on: a claimed unfurl bot gets the head-only card, never the page', async () => {
+  // Preset 1.28.0 (SupersuitUp/docusaurus-preset-wiki#1): a User-Agent is a claim, so an unsigned-in
+  // Slackbot is rewritten to the page's head-only card, which keeps the preview and drops the body.
   await withEnv(OAUTH_ENV, async () => {
     const res = await middleware(get('/concepts/the-craft', { 'user-agent': 'Slackbot 1.0' }));
-    assert.equal(res, undefined);
+    assert.match(res?.headers.get('x-middleware-rewrite') || '', /\/unfurl-card\/concepts\/the-craft\/$/);
   });
 });
 
