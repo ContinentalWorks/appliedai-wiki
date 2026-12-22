@@ -1,5 +1,5 @@
 import React, { createContext, useContext } from 'react';
-import PageDates from '@site/src/components/PageDates';
+import PageDates from '@supersuit/docusaurus-preset-wiki/page-dates';
 // The package's Share button (and its client, src/share/mintAndCopy.ts in the preset), so this
 // wiki's button follows the edge it runs: in act mode a signed-out tap goes to the Supersuit
 // sign-in and the mint finishes on return (?act=share). This wiki uses theme-classic rather than

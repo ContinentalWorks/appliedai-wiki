@@ -40,7 +40,9 @@ const config: Config = {
 
   plugins: [
     './plugins/search-plugin',
-    './plugins/creation-date-plugin',
+    // The change log and every page's Created / Updated dates come from the preset (one rule for
+    // hidden pages, paged so main.js does not carry the whole stream). Local copy removed 2026-12-22.
+    '@supersuit/docusaurus-preset-wiki/creation-date',
     [
       '@docusaurus/plugin-client-redirects',
       {
