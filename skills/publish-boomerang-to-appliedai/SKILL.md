@@ -130,7 +130,7 @@ Two different outputs, both required:
   paste into a fresh ChatGPT, Claude, or Grok chat, say **dictation, not live
   voice mode**, and say what to do with the finished artifact. Then a short
   read of what the boomerang will surface for whatever situation prompted it.
-- **To Gary on iMessage:** the live URL via `update-gary-on-imessage`. A wiki
+- **To Gary on iMessage:** the live URL via `supersuit:message-myself`. A wiki
   update is not done until he has been texted the link.
 
 ## Design notes that keep proving out
